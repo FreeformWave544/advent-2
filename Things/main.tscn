@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ckqcx04nd5jwb"]
+
+[ext_resource type="Script" uid="uid://p2itmx2yy4cr" path="res://Things/main.gd" id="1_02y2u"]
+[ext_resource type="PackedScene" uid="uid://8yanlr3iqi7y" path="res://Entities/player.tscn" id="1_tl6i1"]
+[ext_resource type="PackedScene" uid="uid://c08n5nymmtvp1" path="res://Things/pipe.tscn" id="3_o10e0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tl6i1"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_02y2u"]
+size = Vector2(20, 648)
+
+[node name="Main" type="Node2D" unique_id=1691357881]
+script = ExtResource("1_02y2u")
+
+[node name="Player" parent="." unique_id=279774597 instance=ExtResource("1_tl6i1")]
+position = Vector2(171, 304)
+
+[node name="Top" type="StaticBody2D" parent="." unique_id=1080140757]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top" unique_id=1397236504]
+position = Vector2(576, 0)
+shape = SubResource("RectangleShape2D_tl6i1")
+
+[node name="Bottom" type="StaticBody2D" parent="." unique_id=1381069543]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom" unique_id=948858385]
+position = Vector2(576, 641)
+shape = SubResource("RectangleShape2D_tl6i1")
+
+[node name="Killer" type="Area2D" parent="." unique_id=880354463]
+position = Vector2(-255, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killer" unique_id=366916329]
+shape = SubResource("RectangleShape2D_02y2u")
+
+[node name="Pipe" parent="." unique_id=73590246 instance=ExtResource("3_o10e0")]
+position = Vector2(1065, 0)
+
+[connection signal="body_entered" from="Killer" to="." method="_on_killer_body_entered"]

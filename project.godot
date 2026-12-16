@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Advent-2"
+run/main_scene="uid://ckqcx04nd5jwb"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

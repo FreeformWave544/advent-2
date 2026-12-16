@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c08n5nymmtvp1"]
+
+[ext_resource type="Script" uid="uid://dk40apjixmr56" path="res://Things/pipe.gd" id="1_ncgh0"]
+
+[sub_resource type="Gradient" id="Gradient_i6xxr"]
+offsets = PackedFloat32Array(0.84302324, 0.88372093)
+colors = PackedColorArray(0.5921569, 1, 0.11764706, 1, 0.3019608, 0.7019608, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_02y2u"]
+gradient = SubResource("Gradient_i6xxr")
+height = 648
+fill_to = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6xxr"]
+size = Vector2(64, 648)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yb5kp"]
+size = Vector2(18, 121)
+
+[node name="PipeDuo" type="Area2D" unique_id=351502095]
+position = Vector2(0, 60)
+script = ExtResource("1_ncgh0")
+
+[node name="Pipe" type="StaticBody2D" parent="." unique_id=73590246]
+position = Vector2(0, -384)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pipe" unique_id=31993694]
+texture = SubResource("GradientTexture2D_02y2u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe" unique_id=1713534176]
+shape = SubResource("RectangleShape2D_i6xxr")
+
+[node name="Pipe2" type="StaticBody2D" parent="." unique_id=1800130262]
+position = Vector2(0, 385)
+rotation = 3.1415927
+
+[node name="Sprite2D" type="Sprite2D" parent="Pipe2" unique_id=1031874503]
+texture = SubResource("GradientTexture2D_02y2u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe2" unique_id=1858030081]
+shape = SubResource("RectangleShape2D_i6xxr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1455867981]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_yb5kp")
