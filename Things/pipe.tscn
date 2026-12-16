@@ -15,7 +15,7 @@ fill_to = Vector2(0, 1)
 size = Vector2(64, 648)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb5kp"]
-size = Vector2(18, 121)
+size = Vector2(18, 110)
 
 [node name="PipeDuo" type="Area2D" unique_id=351502095]
 position = Vector2(0, 60)
@@ -31,7 +31,7 @@ texture = SubResource("GradientTexture2D_02y2u")
 shape = SubResource("RectangleShape2D_i6xxr")
 
 [node name="Pipe2" type="StaticBody2D" parent="." unique_id=1800130262]
-position = Vector2(0, 385)
+position = Vector2(0, 374)
 rotation = 3.1415927
 
 [node name="Sprite2D" type="Sprite2D" parent="Pipe2" unique_id=1031874503]
@@ -41,5 +41,5 @@ texture = SubResource("GradientTexture2D_02y2u")
 shape = SubResource("RectangleShape2D_i6xxr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1455867981]
-position = Vector2(0, 0.5)
+position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_yb5kp")

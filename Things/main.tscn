@@ -4,17 +4,46 @@
 [ext_resource type="PackedScene" uid="uid://8yanlr3iqi7y" path="res://Entities/player.tscn" id="1_tl6i1"]
 [ext_resource type="PackedScene" uid="uid://c08n5nymmtvp1" path="res://Things/pipe.tscn" id="3_o10e0"]
 
+[sub_resource type="Curve" id="Curve_tcnsb"]
+_limits = [0.0, 1.0, 0.0, 320.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(82.33009, 0.30337083), 0.0067164907, 0.0067164907, 0, 0, Vector2(242.33011, 0.11235964), -0.0010636988, -0.0030138113, 0, 0, Vector2(320, 0.9887641), 0.0021875, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_o10e0"]
+_limits = [1.0, 3.0, 0.0, 320.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(22.548264, 1.2743363), 0.0, 0.0, 0, 0, Vector2(34.903477, 1.123348), 0.0, 0.0, 0, 0, Vector2(67.335915, 1.2643172), 0.0, 0.0, 0, 0, Vector2(90.50194, 1.2290748), 0.0, 0.0, 0, 0, Vector2(117.6834, 1.0528634), 0.0, 0.0, 0, 0, Vector2(142.08495, 2.0837007), 0.0, 0.0, 0, 0, Vector2(150.7336, 1.1806167), 0.0, 0.0, 0, 0, Vector2(162.47105, 1.3215859), 0.0, 0.0, 0, 0, Vector2(200.77222, 1.4713657), 0.0, 0.0, 0, 0, Vector2(213.12743, 2.4801762), 0.0, 0.0, 0, 0, Vector2(233.8224, 1.2643172), 0.0, 0.0, 0, 0, Vector2(254.82626, 1.0044053), 0.0, 0.0, 0, 0, Vector2(258.53284, 1), 0.0, 0.0, 0, 0, Vector2(277.06564, 3), 0.0, 0.0, 0, 0, Vector2(277.6834, 3), 0.0, 0.0, 0, 0, Vector2(298.6873, 2.8105729), 0.0, 0.0, 0, 0, Vector2(320, 2.414097), 0.0, 0.0, 0, 0]
+point_count = 18
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o10e0"]
+noise_type = 3
+fractal_type = 3
+fractal_octaves = 10
+fractal_lacunarity = 5.0
+fractal_gain = -0.09
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o10e0"]
+width = 1152
+height = 648
+noise = SubResource("FastNoiseLite_o10e0")
+in_3d_space = true
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tl6i1"]
-size = Vector2(1152, 20)
+size = Vector2(1362, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_02y2u"]
 size = Vector2(20, 648)
 
 [node name="Main" type="Node2D" unique_id=1691357881]
 script = ExtResource("1_02y2u")
+frequency_graph = SubResource("Curve_tcnsb")
+speed_graph = SubResource("Curve_o10e0")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=381960059]
+texture = SubResource("NoiseTexture2D_o10e0")
+centered = false
 
 [node name="Player" parent="." unique_id=279774597 instance=ExtResource("1_tl6i1")]
-position = Vector2(171, 304)
+position = Vector2(384, 304)
 
 [node name="Top" type="StaticBody2D" parent="." unique_id=1080140757]
 
@@ -29,7 +58,7 @@ position = Vector2(576, 641)
 shape = SubResource("RectangleShape2D_tl6i1")
 
 [node name="Killer" type="Area2D" parent="." unique_id=880354463]
-position = Vector2(-255, 324)
+position = Vector2(-77, 324)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killer" unique_id=366916329]
 shape = SubResource("RectangleShape2D_02y2u")
@@ -37,4 +66,5 @@ shape = SubResource("RectangleShape2D_02y2u")
 [node name="Pipe" parent="." unique_id=73590246 instance=ExtResource("3_o10e0")]
 position = Vector2(1065, 0)
 
+[connection signal="area_entered" from="Killer" to="." method="_on_killer_area_entered"]
 [connection signal="body_entered" from="Killer" to="." method="_on_killer_body_entered"]
