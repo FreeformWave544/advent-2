@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://dk40apjixmr56" path="res://Things/pipe.gd" id="1_ncgh0"]
 
 [sub_resource type="Gradient" id="Gradient_i6xxr"]
-offsets = PackedFloat32Array(0.84302324, 0.88372093)
-colors = PackedColorArray(0.5921569, 1, 0.11764706, 1, 0.3019608, 0.7019608, 0, 1)
+offsets = PackedFloat32Array(0.7209302, 0.9011628)
+colors = PackedColorArray(0.059717886, 0.11152782, 0.2527225, 1, 0.033096485, 0.13175935, 0.19682455, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_02y2u"]
 gradient = SubResource("Gradient_i6xxr")

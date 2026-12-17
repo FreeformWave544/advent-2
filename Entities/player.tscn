@@ -45,14 +45,24 @@ collision_bounce = 0.5
 radius = 17.0
 height = 60.0
 
+[sub_resource type="Gradient" id="Gradient_gb1tc"]
+offsets = PackedFloat32Array(0.44767442, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xd3k7"]
+gradient = SubResource("Gradient_gb1tc")
+fill = 1
+fill_from = Vector2(0.491453, 0.50427353)
+fill_to = Vector2(0.9059829, 0.14957266)
+
 [node name="Player" type="CharacterBody2D" unique_id=279774597]
 script = ExtResource("1_tcnsb")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1566989458]
 amount = 64
 sub_emitter = NodePath(".")
-explosiveness = 0.5
-randomness = 0.5
+explosiveness = 0.29
+randomness = 0.25
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_gb1tc")
 
@@ -62,3 +72,8 @@ shape = SubResource("CapsuleShape2D_38lus")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2097821448]
 texture = ExtResource("2_gb1tc")
 hframes = 2
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1788304533]
+color = Color(1, 1, 0.75686276, 1)
+texture = SubResource("GradientTexture2D_xd3k7")
+texture_scale = 5.5
